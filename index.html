@@ -318,6 +318,37 @@ footer b{color:var(--cream)}
 .empty{padding:40px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
 .admin-link{color:var(--blush);font-size:12px;text-decoration:underline}
 
+/* 산속 재방문 섹션 */
+.mtn{background:var(--red-deep);color:var(--cream);padding:88px 0;position:relative}
+.js .mtn{height:230vh;padding:0}
+.js .mtn-stick{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;align-items:center;overflow:hidden}
+.mtn-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.mtn-k{display:inline-block;font-weight:700;font-size:15px;color:var(--red-deep);background:var(--gold);border-radius:999px;padding:6px 14px}
+.mtn-h{font-size:clamp(42px,7.4vw,92px);line-height:1.08;margin-top:18px}
+.mtn-h .w{display:inline-block}
+.js .mtn-h .w{opacity:.16;transform:translateY(.12em);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),color .35s}
+.js .mtn-h .w.on{opacity:1;transform:none}
+.mtn-h .gold{color:var(--gold)}
+.js .mtn-h .gold.on{animation:quake .6s .1s}
+@keyframes quake{25%{transform:scale(1.08) rotate(-2deg)}55%{transform:scale(1.02) rotate(1.5deg)}}
+.mtn-sub{margin-top:22px;font-size:18px;color:var(--blush);max-width:28em}
+.mtn-sub b{color:var(--cream)}
+.mtn-svg{width:100%;height:auto;max-height:62vh;display:block;overflow:hidden}
+.mtn-svg .road{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.mtn-svg .road-bg{fill:none;stroke:rgba(251,244,236,.14);stroke-width:5;stroke-linecap:round;stroke-dasharray:6 9}
+.pin{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .pin{transform:scale(0)}
+.js .pin.on{transform:none}
+.pin text{font-family:var(--display);fill:var(--cream)}
+@media (max-width:760px){.mtn-grid{grid-template-columns:1fr;gap:18px}.mtn-svg{max-height:30vh;margin:0 auto}.mtn-sub{font-size:15.5px;margin-top:14px}.mtn-h{font-size:40px;margin-top:12px}}
+
+/* 업계 상위 0.1% */
+.b35{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.top01{position:relative;overflow:hidden;display:inline-block;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);line-height:1;color:var(--red-deep);background:var(--cream);border-radius:12px;padding:12px 18px 10px;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.top01::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(244,201,123,.9),transparent);animation:shine 3s 1.5s infinite}
+.js .top01{opacity:0;transform:scale(1.8) rotate(-14deg);transition:opacity .3s .7s,transform .6s .7s cubic-bezier(.3,1.6,.5,1)}
+.js .big35.in .top01{opacity:1;transform:rotate(-3deg)}
+
 /* ── 무브먼트 ── */
 /* 흐르는 띠지 */
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -417,7 +448,7 @@ footer b{color:var(--cream)}
     </div>
     <div class="facts">
       <div><b>3,500+</b><span>네이버 리뷰 (오픈 1년 내)</span></div>
-      <div><b>35%</b><span>재방문율</span></div>
+      <div><b>35%</b><span>재방문율 · 업계 상위 0.1%</span></div>
       <div><b>7일</b><span>원육 숙성</span></div>
       <div><b>티맵</b><span>웨이팅맛집 선정</span></div>
     </div>
@@ -553,12 +584,37 @@ footer b{color:var(--cream)}
   </div>
 </section>
 
+<section class="mtn" data-view="home" id="why" aria-label="돈까스온도의 가장 큰 강점">
+  <div class="mtn-stick">
+    <div class="wrap mtn-grid">
+      <div>
+        <p class="mtn-k">돈까스온도의 가장 큰 강점</p>
+        <h2 class="mtn-h"><span class="w">맛</span> <span class="w">하나로</span><br><span class="w gold">산속까지</span><br><span class="w">다시</span> <span class="w">찾아오게</span><br><span class="w">만듭니다</span></h2>
+        <p class="mtn-sub">역세권도 번화가도 아닌 고산동 산자락. 그런데도 <b>손님 세 분 중 한 분은 다시 찾아옵니다.</b></p>
+      </div>
+      <svg class="mtn-svg" viewBox="0 0 400 330" aria-hidden="true">
+        <g class="lyr" data-d="26"><polygon points="0,330 0,175 90,85 170,150 250,55 330,128 400,78 400,330" fill="rgba(251,244,236,.07)"/></g>
+        <g class="lyr" data-d="14"><polygon points="0,330 0,228 70,168 150,214 240,135 320,190 400,148 400,330" fill="rgba(251,244,236,.12)"/></g>
+        <g><polygon points="0,330 0,282 100,250 200,286 300,238 400,268 400,330" fill="#5C0F12"/></g>
+        <path class="road-bg" d="M18 322 C 130 300, 50 250, 160 236 S 270 205, 222 166 S 270 118, 300 96"/>
+        <path class="road" id="road" pathLength="1" stroke-dasharray="1" d="M18 322 C 130 300, 50 250, 160 236 S 270 205, 222 166 S 270 118, 300 96"/>
+        <g class="pin" id="pin">
+          <path d="M300 96 c-16 -20 -22 -30 -22 -40 a22 22 0 0 1 44 0 c0 10 -6 20 -22 40z" fill="var(--gold)"/>
+          <circle cx="300" cy="55" r="8" fill="var(--red-deep)"/>
+          <rect x="226" y="0" width="148" height="0" fill="none"/>
+          <text x="300" y="14" text-anchor="middle" font-size="22">돈까스온도</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <section data-view="home" id="franchise" class="band red">
   <div class="wrap">
     <p class="eyebrow">Franchise</p>
     <h2 class="sec-title">다시 찾아오는 손님이<br>매출을 만듭니다</h2>
     <div class="big35">
-      <b>35%</b>
+      <div class="b35"><b>35%</b><span class="top01">업계 상위 0.1%</span></div>
       <div>
         <p style="font-size:20px;font-weight:700">돈까스온도 본점 재방문율, 외식업 평균의 5배</p>
         <div class="compare" style="margin-top:20px">
@@ -764,6 +820,24 @@ footer b{color:var(--cream)}
       el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
       revIO.observe(el);
     });
+    /* 산속 섹션 스크롤 연동 */
+    const mtn = document.getElementById('why');
+    if (mtn) {
+      const ws = mtn.querySelectorAll('.w'), road = document.getElementById('road'), pin = document.getElementById('pin'), lyr = mtn.querySelectorAll('.lyr');
+      let tick = false;
+      const upd = function(){
+        tick = false;
+        const r = mtn.getBoundingClientRect(), span = r.height - innerHeight;
+        const pr = Math.max(0, Math.min(1, span > 0 ? -r.top / span : 0));
+        ws.forEach(function(w, i){ w.classList.toggle('on', pr > i / ws.length * .7 + .02); });
+        road.style.strokeDashoffset = 1 - Math.min(1, pr / .82);
+        pin.classList.toggle('on', pr > .82);
+        lyr.forEach(function(g){ g.setAttribute('transform', 'translate(0 ' + (pr * +g.dataset.d).toFixed(1) + ')'); });
+      };
+      addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+      addEventListener('resize', upd);
+      upd();
+    }
     /* 숫자 카운트업 */
     const run = function(b, p, to, s){
       var t0 = performance.now(), d = 1700;
@@ -771,7 +845,7 @@ footer b{color:var(--cream)}
       requestAnimationFrame(f);
     };
     const cntIO = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var b = e.target; run(b, b.dataset.p, +b.dataset.to, b.dataset.s); cntIO.unobserve(b); }); }, { threshold: .4 });
-    document.querySelectorAll('.facts b,.proof b,.big35>b,.hero-photo figcaption b').forEach(function(b){
+    document.querySelectorAll('.facts b,.proof b,.big35 .b35>b,.hero-photo figcaption b').forEach(function(b){
       var m = b.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
       b.dataset.p = m[1]; b.dataset.to = m[2].replace(/,/g, ''); b.dataset.s = m[3];
       b.textContent = m[1] + '0' + m[3];
