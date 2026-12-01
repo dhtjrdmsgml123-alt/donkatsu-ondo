@@ -317,6 +317,71 @@ footer b{color:var(--cream)}
 .inq-actions button.on{background:var(--red);color:var(--cream)}
 .empty{padding:40px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
 .admin-link{color:var(--blush);font-size:12px;text-decoration:underline}
+
+/* ── 무브먼트 ── */
+/* 흐르는 띠지 */
+@keyframes marq{to{transform:translateX(-50%)}}
+.tapes{position:relative;overflow:hidden;padding:30px 0;background:linear-gradient(var(--red) 50%,var(--cream) 50%)}
+.tapes.r2{background:linear-gradient(var(--red) 50%,var(--cream) 50%)}
+.tape{width:112%;margin-left:-6%;padding:10px 0;overflow:hidden}
+.tape.t1{background:var(--gold);color:var(--red-deep);transform:rotate(-2.2deg);position:relative;z-index:2;box-shadow:0 12px 28px rgba(60,10,12,.22)}
+.tape.t2{background:var(--red-deep);color:var(--cream);transform:rotate(1.6deg);margin-top:-12px}
+.tape-row{display:flex;width:max-content;animation:marq 30s linear infinite}
+.tape.t2 .tape-row{animation-direction:reverse;animation-duration:38s}
+.tape-row span{display:inline-flex;align-items:center;gap:20px;padding-right:20px;font-family:var(--display);font-size:clamp(22px,3.4vw,34px);line-height:1.3;white-space:nowrap}
+.tape.t1 i{font-style:normal;color:var(--red)}
+.tape.t2 i{font-style:normal;color:var(--gold);font-size:.6em}
+.tape:hover .tape-row{animation-play-state:paused}
+
+/* 히어로 헤드라인 */
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.ln:nth-child(2)>span{animation-delay:.22s}.ln:nth-child(3)>span{animation-delay:.34s}
+@keyframes up{to{transform:none}}
+.hero h1 em{display:inline-block;background:linear-gradient(90deg,#F4C97B,#FF8A3D,#FFE0A0,#F4C97B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heat 3.5s ease-in-out infinite}
+@keyframes heat{50%{background-position:100% 0}}
+
+/* 돌아가는 문구 */
+.flip{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:16px;color:var(--cream)}
+.flip .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(244,201,123,.7)}70%,100%{box-shadow:0 0 0 10px rgba(244,201,123,0)}}
+.flip-win{height:1.6em;overflow:hidden}
+.flip-list{list-style:none;margin:0;padding:0;animation:flip 12s cubic-bezier(.7,0,.3,1) infinite}
+.flip-list li{height:1.6em;line-height:1.6em;white-space:nowrap}
+.flip-list b{color:var(--gold);font-weight:900}
+@keyframes flip{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.6em)}50%,70%{transform:translateY(-3.2em)}75%,95%{transform:translateY(-4.8em)}100%{transform:translateY(-6.4em)}}
+
+/* 히어로 사진 */
+.hero-photo img{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-.6deg)}}
+.hero-photo figcaption{animation:stamp .7s .7s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
+@keyframes stamp{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+.spin{position:absolute;right:-14px;top:-18px;width:118px;height:118px;border-radius:50%;background:var(--red-deep);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:2}
+.spin svg{position:absolute;inset:0;width:100%;height:100%;animation:rot 14s linear infinite}
+.spin svg text{fill:var(--gold);font:700 11px var(--body)}
+.spin b{position:relative;font-family:var(--display);font-weight:400;font-size:21px;color:var(--cream);line-height:1;text-align:center}
+.spin b small{display:block;font:700 11px var(--body);color:var(--gold);margin-top:4px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (max-width:760px){.spin{right:-6px;top:-14px;width:100px;height:100px}.spin b{font-size:18px}}
+
+/* 반짝임·맥박 */
+.award{position:relative;overflow:hidden}
+.award::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.6s 1.2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.nav ul a.cta,.dock .btn-gold{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,201,123,.7)}70%,100%{box-shadow:0 0 0 12px rgba(244,201,123,0)}}
+
+/* 스크롤 등장 */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .compare .fill{transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.js .compare.in .fill{transform:none}
+.sig-card:hover,.js .sig-card.rv.in:hover{transform:translateY(-6px) rotate(-.5deg)}
+.gallery img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.05) rotate(-1.2deg)}
+.temp:hover .deg{animation:wob .5s}
+@keyframes wob{30%{transform:rotate(-4deg) scale(1.08)}60%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.ln>span{transform:none}}
 </style>
 
 <nav class="nav" aria-label="주요 메뉴">
@@ -336,8 +401,8 @@ footer b{color:var(--cream)}
     <div class="hero-grid">
       <div>
         <p class="award"><i>금상</i>2024 World Chef's Culinary Cup Korea</p>
-        <p class="eyebrow">Family Restaurant · 의정부 고산동</p>
-        <h1>가장 맛있는<br><em>온도</em>로<br>대접합니다</h1>
+        <div class="flip" aria-label="티맵 웨이팅맛집 선정, 티맵 로컬맛집 등급, 티맵 고산동 3위권, 네이버 리뷰 3,500개 이상"><span class="dot"></span><div class="flip-win" aria-hidden="true"><ul class="flip-list"><li>티맵 <b>웨이팅맛집</b> 선정</li><li>티맵 <b>로컬맛집</b> 등급</li><li>티맵 고산동 <b>3위권</b></li><li>네이버 리뷰 <b>3,500+</b></li><li>티맵 <b>웨이팅맛집</b> 선정</li></ul></div></div>
+        <h1><span class="ln"><span>가장 맛있는</span></span><span class="ln"><span><em>온도</em>로</span></span><span class="ln"><span>대접합니다</span></span></h1>
         <p class="lead">1만 번의 테스트로 찾은 튀김 온도 161°C, 7일 숙성 원육. 돈까스부터 파스타, 페스츄리 피자까지 온 가족이 함께 즐기는 돈까스온도입니다.</p>
         <div class="btns">
           <a class="btn btn-gold" href="#menu">메뉴 보기</a>
@@ -346,7 +411,8 @@ footer b{color:var(--cream)}
       </div>
       <figure class="hero-photo">
         <img src="img/hero.jpg" alt="킹새우 안심정식, 통치즈까스, 숙주돈까스가 차려진 돈까스온도 테이블" width="667" height="1000">
-        <figcaption><b>161°</b><span>FRYING TEMP</span></figcaption>
+        <figcaption><b>161°</b><span>튀김 온도</span></figcaption>
+        <div class="spin" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#cir" textLength="290">티맵 웨이팅맛집 · 티맵 로컬맛집 · 의정부 고산동 ·</textPath></text></svg><b>TMAP<small>웨이팅맛집</small></b></div>
       </figure>
     </div>
     <div class="facts">
@@ -357,6 +423,11 @@ footer b{color:var(--cream)}
     </div>
   </div>
 </header>
+
+<div class="tapes" data-view="home">
+  <div class="tape t1"><div class="tape-row"><span>티맵 웨이팅맛집 선정 <i>★</i> 네이버 리뷰 3,500+ <i>★</i> 티맵 로컬맛집 <i>★</i> 2024 컬리너리컵 금상 <i>★</i> 161°C 1만 번의 테스트 <i>★</i> 7일 숙성 원육 <i>★</i></span><span aria-hidden="true">티맵 웨이팅맛집 선정 <i>★</i> 네이버 리뷰 3,500+ <i>★</i> 티맵 로컬맛집 <i>★</i> 2024 컬리너리컵 금상 <i>★</i> 161°C 1만 번의 테스트 <i>★</i> 7일 숙성 원육 <i>★</i></span></div></div>
+  <div class="tape t2" aria-hidden="true"><div class="tape-row"><span>티맵 고산동 3위권 <i>●</i> 재방문율 35% <i>●</i> 의정부 고산동 <i>●</i> 주차 24대 <i>●</i> 매일 11:00–21:30 <i>●</i> 돈까스 · 파스타 · 페스츄리 피자 <i>●</i></span><span>티맵 고산동 3위권 <i>●</i> 재방문율 35% <i>●</i> 의정부 고산동 <i>●</i> 주차 24대 <i>●</i> 매일 11:00–21:30 <i>●</i> 돈까스 · 파스타 · 페스츄리 피자 <i>●</i></span></div></div>
+</div>
 
 <section data-view="home" id="story" class="band">
   <div class="wrap">
@@ -517,6 +588,11 @@ footer b{color:var(--cream)}
   </div>
 </section>
 
+<div class="tapes r2" data-view="home">
+  <div class="tape t1"><div class="tape-row"><span>재방문율 35% <i>★</i> 외식 평균의 5배 <i>★</i> 2027년 10개 매장 <i>★</i> 일산 · 인천 · 하남 · 남양주 · 노원 우선 모집 <i>★</i> 가맹 상담 031-848-9993 <i>★</i></span><span aria-hidden="true">재방문율 35% <i>★</i> 외식 평균의 5배 <i>★</i> 2027년 10개 매장 <i>★</i> 일산 · 인천 · 하남 · 남양주 · 노원 우선 모집 <i>★</i> 가맹 상담 031-848-9993 <i>★</i></span></div></div>
+  <div class="tape t2" aria-hidden="true"><div class="tape-row"><span>홀 100% 배달 수수료 없는 구조 <i>●</i> 로열티 5% <i>●</i> 레시피·매뉴얼 교육 <i>●</i> 7일 숙성 원육 본사 공급 <i>●</i> 오픈 후 슈퍼바이징 <i>●</i></span><span>홀 100% 배달 수수료 없는 구조 <i>●</i> 로열티 5% <i>●</i> 레시피·매뉴얼 교육 <i>●</i> 7일 숙성 원육 본사 공급 <i>●</i> 오픈 후 슈퍼바이징 <i>●</i></span></div></div>
+</div>
+
 <section data-view="home" class="band">
   <div class="wrap">
     <p class="eyebrow">Terms</p>
@@ -673,6 +749,37 @@ footer b{color:var(--cream)}
   <a class="btn btn-line" href="#apply">가맹문의</a>
 </div>
 
+<script>
+{
+  const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!rm && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    /* 스크롤 등장 */
+    const sel = '.band .sec-title,.band .lead,.temp,.sig-card,.mgroup,.gallery figure,.info,.hours,.big35,.compare,.proof>div,.terms-grid>*,.steps li,.regions span,.contact-grid>div';
+    const revIO = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } }); }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll(sel).forEach(function(el){
+      if (el.closest('.hero')) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('rv');
+      el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+      revIO.observe(el);
+    });
+    /* 숫자 카운트업 */
+    const run = function(b, p, to, s){
+      var t0 = performance.now(), d = 1700;
+      var f = function(n){ var k = Math.min(1, (n - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = p + Math.round(to * e).toLocaleString('ko-KR') + s; if (k < 1) requestAnimationFrame(f); else setTimeout(function(){ run(b, p, to, s); }, 3000); };
+      requestAnimationFrame(f);
+    };
+    const cntIO = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var b = e.target; run(b, b.dataset.p, +b.dataset.to, b.dataset.s); cntIO.unobserve(b); }); }, { threshold: .4 });
+    document.querySelectorAll('.facts b,.proof b,.big35>b,.hero-photo figcaption b').forEach(function(b){
+      var m = b.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
+      b.dataset.p = m[1]; b.dataset.to = m[2].replace(/,/g, ''); b.dataset.s = m[3];
+      b.textContent = m[1] + '0' + m[3];
+      cntIO.observe(b);
+    });
+  }
+}
+</script>
 <script>
 /* 구글 시트 접수 주소: 배포 후 Apps Script 웹앱 URL을 붙여넣으세요 */
 var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyjWtAk3y81uCxxlhBD9VePJfzG5CHDK2IR4bPZxwpqJqwaZjoE0b2loIEbiR-hZwDy/exec";
